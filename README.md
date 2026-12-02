@@ -184,5 +184,6 @@ demo 覆盖率	68/76	89.47%
 https://github.com/whwangovo --知乎https://zhuanlan.zhihu.com/p/2025589689353028602 whwangovo王伟杭【llm的手撕算法题】
 
 https://github.com/duoan/TorchCode --评测引擎（题目定义 + 测试执行并验证提交的代码）：基于duoan的TorchCode的torch_judge
+https://github.com/duoan/neetcode-submissions/ --基础leecode
 https://github.com/duoan/micro-trainer --分布式py----
 
