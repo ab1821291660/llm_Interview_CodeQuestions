@@ -197,17 +197,17 @@ def opd_loss(student_logits: Tensor,
     elif teacher_logits.dim() != student_logits.dim() + 1:
         raise ValueError('teacher_logits must have shape (..., V) or (T, ..., V)')
 
-    teacher_logits = teacher_logits.detach()
-    t = float(temperature)
 
+    t = float(temperature)
     student_logp = F.log_softmax(student_logits / t, dim=-1)
     student_prob = student_logp.exp()
+    teacher_logits = teacher_logits.detach()
     teacher_logp = F.log_softmax(teacher_logits / t, dim=-1)
+
 
     per_teacher_kl = (
         student_prob.unsqueeze(0) * (student_logp.unsqueeze(0) - teacher_logp)
     ).sum(dim=-1)
-
     num_teachers = per_teacher_kl.shape[0]
     if teacher_weights is None:
         weights = torch.full(
@@ -219,16 +219,15 @@ def opd_loss(student_logits: Tensor,
     else:
         weights = teacher_weights.to(dtype=per_teacher_kl.dtype, device=per_teacher_kl.device)
         weights = weights / weights.sum()
-
     view_shape = (num_teachers,) + (1,) * (per_teacher_kl.dim() - 1)
     per_token_kl = (weights.view(view_shape) * per_teacher_kl).sum(dim=0)
+
 
     if mask is not None:
         mask = mask.to(dtype=per_token_kl.dtype, device=per_token_kl.device)
         loss = (per_token_kl * mask).sum() / mask.sum().clamp_min(1.0)
     else:
         loss = per_token_kl.mean()
-
     return loss * (t ** 2)
 
 
@@ -236,3 +235,4 @@ if __name__ == "__main__":
     student_logits = torch.tensor([[[2.0, 0.0, -1.0], [0.5, 1.0, -0.5]]])
     teacher_logits = torch.tensor([[[1.0, 1.5, -0.5], [0.0, 2.0, -1.0]]])
     print('Loss:', opd_loss(student_logits, teacher_logits).item())
+
