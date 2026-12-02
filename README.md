@@ -5,6 +5,7 @@
 
 | 子目录 | 题目个数 | 单个题目 | 单个题目对应的链接（点击可跳转） |
 |---|---:|---|---|
+| 分词token | 1 | 字节对编码（BPE） | [bpe.py](codes/分词token/bpe.py) |
 | 基础 | 9 | 实现 Dropout | [dropout.py](codes/基础/dropout.py) |
 | 基础 | 9 | Embedding 层 | [embedding.py](codes/基础/embedding.py) |
 | 基础 | 9 | GELU 激活函数 | [gelu.py](codes/基础/gelu.py) |
@@ -56,13 +57,12 @@
 | RL对齐 | 5 | PPO 损失 | [ppo_loss.py](codes/RL对齐/ppo_loss.py) |
 | RL对齐 | 5 | OPD（同策略蒸馏）损失 | [opd_loss.py](codes/RL对齐/opd_loss.py) |
 | RL对齐 | 5 | Bradley-Terry 奖励模型 | [reward_model.py](codes/RL对齐/reward_model.py) |
-| 推理 | 7 | 束搜索解码 | [beam_search.py](codes/推理/beam_search.py) |
-| 推理 | 7 | 字节对编码（BPE） | [bpe.py](codes/推理/bpe.py) |
-| 推理 | 7 | INT8 量化线性层 | [int8_quantization.py](codes/推理/int8_quantization.py) |
-| 推理 | 7 | KV Cache 注意力 | [kv_cache.py](codes/推理/kv_cache.py) |
-| 推理 | 7 | 分页注意力 | [paged_attention.py](codes/推理/paged_attention.py) |
-| 推理 | 7 | 推测解码 | [speculative_decoding.py](codes/推理/speculative_decoding.py) |
-| 推理 | 7 | Top-k / Top-p 采样 | [topk_sampling.py](codes/推理/topk_sampling.py) |
+| 推理 | 6 | 束搜索解码 | [beam_search.py](codes/推理/beam_search.py) |
+| 推理 | 6 | INT8 量化线性层 | [int8_quantization.py](codes/推理/int8_quantization.py) |
+| 推理 | 6 | KV Cache 注意力 | [kv_cache.py](codes/推理/kv_cache.py) |
+| 推理 | 6 | 分页注意力 | [paged_attention.py](codes/推理/paged_attention.py) |
+| 推理 | 6 | 推测解码 | [speculative_decoding.py](codes/推理/speculative_decoding.py) |
+| 推理 | 6 | Top-k / Top-p 采样 | [topk_sampling.py](codes/推理/topk_sampling.py) |
 | 推理搜索 | 2 | 推理蒙特卡洛树搜索 | [mcts_search.py](codes/推理搜索/mcts_search.py) |
 | 推理搜索 | 2 | 多 Token 预测 | [multi_token_prediction.py](codes/推理搜索/multi_token_prediction.py) |
 | 损失 | 4 | 对比损失（InfoNCE） | [contrastive_loss.py](codes/损失/contrastive_loss.py) |
@@ -89,6 +89,7 @@
 
 | 子目录   | 题目个数 | 题目                                                                                              |
 |--------|------| ------------------------------------------------------------------------------------------------- |
+| 分词token | 1    |BPE                                                                                              |
 | 基础     | 9    |ReLU、Softmax、GELU、SwiGLU、Dropout、Embedding、Linear、Kaiming 初始化、线性回归                 |
 | 归一化    | 3    |LayerNorm、BatchNorm、RMSNorm                                                                     |
 | 注意力    | 10   |缩放点积、多头、因果、交叉、GQA、滑动窗口、线性、Flash、差分注意力、MLA                           |
@@ -98,7 +99,7 @@
 | 分布式    | 3    |张量并行、FSDP、环形注意力                                                                        |
 | sft适配  | 2    |LoRA、QLoRA                                                                                       |
 | RL对齐   | 5    |DPO、GRPO、OPD、PPO、奖励模型                                  |
-| 推理     | 7    |KV Cache、Top-k 采样、束搜索、推测解码、BPE、INT8 量化、分页注意力                                |
+| 推理     | 6    |KV Cache、Top-k 采样、束搜索、推测解码、INT8 量化、分页注意力                                |
 | 推理搜索   | 2    |MCTS、多 Token 预测                                                                               |
 | 损失     | 4    |交叉熵、标签平滑、Focal Loss、对比损失                                 |
 | 扩散与DiT | 4    |噪声调度、DDIM 步骤、流匹配、adaLN-Zero                                                           |
@@ -190,7 +191,7 @@ demo 覆盖率	68/76	89.47%
 重复跳过的格式为"重复跳过：与xx子目录下的/xx.py重复"
         `已完成：41 题中新增 1 题、重复跳过 40 题，无需新增子目录，也未覆盖已有题目。
         新增了 [opd_loss.py]，包含完整TASK、Notebook原解答、7个测试和可执行Demo
-        bpe — 重复跳过：与推理子目录下的/bpe.py重复
+        bpe — 归属：归属到分词token子目录下的/bpe.py
         int8_quantization — 重复跳过：与推理子目录下的/int8_quantization.py重复
         dpo_loss — 重复跳过：与RL对齐子目录下的/dpo_loss.py重复
         grpo_loss — 重复跳过：与RL对齐子目录下的/grpo_loss.py重复
@@ -205,4 +206,7 @@ demo 覆盖率	68/76	89.47%
         OPD 测试：7/7
         OPD Demo：执行通过
         其余重复的 40 个文件未改动`
+
+
+
 
