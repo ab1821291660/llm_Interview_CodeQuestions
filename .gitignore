@@ -6,6 +6,7 @@ data/progress.json
 data/*.db
 .DS_Store
 notebooks/
+.idea
 
 # Environment files
 .env
