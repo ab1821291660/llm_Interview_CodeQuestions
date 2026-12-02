@@ -1,16 +1,6 @@
 
 
 
-
-
-
-
-
-
-
-
-
-
 ## 🧭 题目导航
 
 | 子目录 | 题目个数 | 单个题目 | 单个题目对应的链接（点击可跳转） |
@@ -61,10 +51,11 @@
 | 分布式 | 3 | 张量并行 MLP | [tensor_parallel.py](codes/分布式/tensor_parallel.py) |
 | sft适配 | 2 | LoRA（低秩适配） | [lora.py](codes/sft适配/lora.py) |
 | sft适配 | 2 | QLoRA | [qlora.py](codes/sft适配/qlora.py) |
-| RL对齐 | 4 | DPO 损失 | [dpo_loss.py](codes/RL对齐/dpo_loss.py) |
-| RL对齐 | 4 | GRPO 损失 | [grpo_loss.py](codes/RL对齐/grpo_loss.py) |
-| RL对齐 | 4 | PPO 损失 | [ppo_loss.py](codes/RL对齐/ppo_loss.py) |
-| RL对齐 | 4 | Bradley-Terry 奖励模型 | [reward_model.py](codes/RL对齐/reward_model.py) |
+| RL对齐 | 5 | DPO 损失 | [dpo_loss.py](codes/RL对齐/dpo_loss.py) |
+| RL对齐 | 5 | GRPO 损失 | [grpo_loss.py](codes/RL对齐/grpo_loss.py) |
+| RL对齐 | 5 | PPO 损失 | [ppo_loss.py](codes/RL对齐/ppo_loss.py) |
+| RL对齐 | 5 | OPD（同策略蒸馏）损失 | [opd_loss.py](codes/RL对齐/opd_loss.py) |
+| RL对齐 | 5 | Bradley-Terry 奖励模型 | [reward_model.py](codes/RL对齐/reward_model.py) |
 | 推理 | 7 | 束搜索解码 | [beam_search.py](codes/推理/beam_search.py) |
 | 推理 | 7 | 字节对编码（BPE） | [bpe.py](codes/推理/bpe.py) |
 | 推理 | 7 | INT8 量化线性层 | [int8_quantization.py](codes/推理/int8_quantization.py) |
@@ -94,7 +85,7 @@
 
 
 ## 📋 题目一览
-76 道题，按方向分组：
+77 道题，按方向分组：
 
 | 子目录   | 题目个数 | 题目                                                                                              |
 |--------|------| ------------------------------------------------------------------------------------------------- |
@@ -106,7 +97,7 @@
 | 训练     | 6    |Adam、余弦学习率、梯度裁剪、梯度累积、混合精度、激活检查点                                        |
 | 分布式    | 3    |张量并行、FSDP、环形注意力                                                                        |
 | sft适配  | 2    |LoRA、QLoRA                                                                                       |
-| RL对齐   | 4    |DPO、GRPO、PPO、奖励模型                                  |
+| RL对齐   | 5    |DPO、GRPO、OPD、PPO、奖励模型                                  |
 | 推理     | 7    |KV Cache、Top-k 采样、束搜索、推测解码、BPE、INT8 量化、分页注意力                                |
 | 推理搜索   | 2    |MCTS、多 Token 预测                                                                               |
 | 损失     | 4    |交叉熵、标签平滑、Focal Loss、对比损失                                 |
@@ -114,6 +105,48 @@
 | SSM    | 1    |Mamba SSM                                                                                         |
 | 图神经网络  | 8    |GCN、Graph Readout、GAT、GIN、MPNN、GraphSAGE、链接预测、图自编码器                               |
 
+
+
+## 学习路径
+不知道从哪下手？挑一条适合自己的：
+| 路径                           | 题数 | 覆盖内容                                        |
+| ------------------------------ | ---- | ----------------------------------------------- |
+| **Transformer 内部机制** | 12   | 激活函数 → 归一化 → 注意力 → GPT-2 Block     |
+| **注意力与位置编码**     | 13   | 所有注意力变体 + RoPE、ALiBi、NTK-RoPE          |
+| **从零训练 GPT**         | 15   | Embedding → 架构 → 损失 → 优化器 → 训练技巧 |
+| **推理与分布式**         | 9    | KV Cache、量化、采样、张量并行、FSDP            |
+| **对齐**                | 5   | 奖励模型 → DPO → GRPO → OPD → PPO         |
+| **推理搜索**             | 1    |  MCTS          |
+| **ViT 全流程**           | 7    | 卷积 → Patch Embedding → ViT Block            |
+| **扩散模型与 DiT**       | 5    | 噪声调度 → DDIM → 流匹配 → adaLN-Zero        |
+| **LLM 前沿架构**         | 7    | GQA、差分注意力、MLA、MoE、多 Token 预测        |
+| **图神经网络**           | 8    | GCN → GAT → GIN → MPNN → GraphSAGE → 链接预测 → GAE |
+```
+路径导航：
+基础 ──→ Transformer 内部机制 ──→ 从零训练 GPT
+                 │                        │
+                 ▼                        ▼
+        注意力与位置编码            推理与分布式
+                 │                        │
+                 ▼                        ▼
+        LLM 前沿架构              对齐与推理搜索
+                 │
+          ┌──────┼──────┐
+          ▼      ▼      ▼
+     ViT 全流程  扩散   图神经网络
+```
+
+
+## 参考资料： 
+https://github.com/whwangovo --知乎https://zhuanlan.zhihu.com/p/2025589689353028602 whwangovo王伟杭【llm的手撕算法题】
+
+https://github.com/duoan/TorchCode --评测引擎（题目定义 + 测试执行并验证提交的代码）：基于duoan的TorchCode的torch_judge
+https://github.com/duoan/neetcode-submissions/ --基础leecode
+https://github.com/duoan/micro-trainer --分布式py----
+
+
+
+## prompt整合： 
 1）基于表格，在llm_Interview_Questions中新建各个子目录，并将torch_judge/tasks下的相应文件copy到各个子目录下
 2）统计各个子目录下的文件数，与表格中的题目个数进行对照，分析差异
 
@@ -150,40 +183,26 @@ demo 覆盖率	68/76	89.47%
 在README.md中新增【题目导航】的表格，| 子目录   | 题目个数 | 单个题目   | 单个题目对应的连接-点击可跳转| 
 
 
-## 学习路径
-不知道从哪下手？挑一条适合自己的：
-| 路径                           | 题数 | 覆盖内容                                        |
-| ------------------------------ | ---- | ----------------------------------------------- |
-| **Transformer 内部机制** | 12   | 激活函数 → 归一化 → 注意力 → GPT-2 Block     |
-| **注意力与位置编码**     | 13   | 所有注意力变体 + RoPE、ALiBi、NTK-RoPE          |
-| **从零训练 GPT**         | 15   | Embedding → 架构 → 损失 → 优化器 → 训练技巧 |
-| **推理与分布式**         | 9    | KV Cache、量化、采样、张量并行、FSDP            |
-| **对齐**                | 4   | 奖励模型 → DPO → GRPO → PPO         |
-| **推理搜索**             | 1    |  MCTS          |
-| **ViT 全流程**           | 7    | 卷积 → Patch Embedding → ViT Block            |
-| **扩散模型与 DiT**       | 5    | 噪声调度 → DDIM → 流匹配 → adaLN-Zero        |
-| **LLM 前沿架构**         | 7    | GQA、差分注意力、MLA、MoE、多 Token 预测        |
-| **图神经网络**           | 8    | GCN → GAT → GIN → MPNN → GraphSAGE → 链接预测 → GAE |
-```
-路径导航：
-基础 ──→ Transformer 内部机制 ──→ 从零训练 GPT
-                 │                        │
-                 ▼                        ▼
-        注意力与位置编码            推理与分布式
-                 │                        │
-                 ▼                        ▼
-        LLM 前沿架构              对齐与推理搜索
-                 │
-          ┌──────┼──────┐
-          ▼      ▼      ▼
-     ViT 全流程  扩散   图神经网络
-```
-
-
-## 参考资料： 
-https://github.com/whwangovo --知乎https://zhuanlan.zhihu.com/p/2025589689353028602 whwangovo王伟杭【llm的手撕算法题】
-
-https://github.com/duoan/TorchCode --评测引擎（题目定义 + 测试执行并验证提交的代码）：基于duoan的TorchCode的torch_judge
-https://github.com/duoan/neetcode-submissions/ --基础leecode
-https://github.com/duoan/micro-trainer --分布式py----
+在TorchCode目录下，tasks_desc对应41个task，solutions对应41个task的"solution"
+1）将这41个task分别 归属到codes的子目录下(格式保持一致，task 解题solution 测试)，需要新增子目录的可新建并归属，但必须跳过与codes的子目录下重复的task题
+2）列出这41个task的  归属到codes的子目录情况，"归属：归属到xx子目录下的/xx.py" 
+"新增：新增到xx子目录下的/xx.py" 
+重复跳过的格式为"重复跳过：与xx子目录下的/xx.py重复"
+        `已完成：41 题中新增 1 题、重复跳过 40 题，无需新增子目录，也未覆盖已有题目。
+        新增了 [opd_loss.py]，包含完整TASK、Notebook原解答、7个测试和可执行Demo
+        bpe — 重复跳过：与推理子目录下的/bpe.py重复
+        int8_quantization — 重复跳过：与推理子目录下的/int8_quantization.py重复
+        dpo_loss — 重复跳过：与RL对齐子目录下的/dpo_loss.py重复
+        grpo_loss — 重复跳过：与RL对齐子目录下的/grpo_loss.py重复
+        ppo_loss — 重复跳过：与RL对齐子目录下的/ppo_loss.py重复
+        linear_regression — 重复跳过：与基础子目录下的/linear_regression.py重复
+        opd_loss — 新增：新增到RL对齐子目录下的/opd_loss.py
+        校验结果：
+        TorchCode 映射：41/41
+        codes 静态编译：77/77
+        注册表发现：77/77
+        OPD Notebook 解答一致性：通过
+        OPD 测试：7/7
+        OPD Demo：执行通过
+        其余重复的 40 个文件未改动`
 
