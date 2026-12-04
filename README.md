@@ -146,6 +146,11 @@ https://github.com/duoan/neetcode-submissions/ --基础leecode
 https://github.com/duoan/micro-trainer --分布式py----
 
 
+---- https://github.com/Zchary1106/agent-interview-hub  【】300+Agent面试题带答案
+---- https://github.com/km1994/AIGC-Interview-Book 【km1994的星球】
+
+
+
 
 ## prompt整合： 
 1）基于表格，在llm_Interview_Questions中新建各个子目录，并将torch_judge/tasks下的相应文件copy到各个子目录下
