@@ -1,0 +1,54 @@
+{
+  "schema_version": 2,
+  "generated_at": "2026-08-05T20:08:58+08:00",
+  "claim_boundary": {
+    "official_two_round_execution_completed": true,
+    "official_two_round_learning_signal_pass": true,
+    "official_holdout_improvement_observed": false,
+    "paper_scale_claimed": false,
+    "tau2_completed": false,
+    "bfcl_quality_improvement_claimed": false
+  },
+  "official_run": {
+    "gpu": "NVIDIA H200",
+    "model": "Qwen/Qwen3-8B",
+    "training_stack": "AgenticQwen official verl + SGLang + BF16 FSDP GRPO",
+    "official_pool_rows": 37401,
+    "synthetic_cap": 10,
+    "synthetic_rows_consumed": 1,
+    "round0": {
+      "status": "PASS",
+      "learning_signal_status": "PASS",
+      "rollouts": 8,
+      "reward_mean": 0.125,
+      "grad_norm": 1.484375
+    },
+    "round1": {
+      "status": "PASS",
+      "learning_signal_status": "PASS",
+      "rollouts": 12,
+      "reward_mean": 0.3333333333333333,
+      "grad_norm": 1.2734375,
+      "holdout_score": 0.0,
+      "fresh_process_reload": "PASS"
+    }
+  },
+  "sources": {
+    "artifacts/official_agenticqwen_h200/round0/audit.json": "f503c437dd292faed60b36acd0d167aa879c074e09014a76ca5b1c8af3a96800",
+    "artifacts/official_agenticqwen_h200/round0/dataset_manifest.json": "91582e2ccd9f11a742fc0abb10cd3556f4d542a4d220c59bd7cf20308135eef5",
+    "artifacts/official_agenticqwen_h200/round0/failure_candidates.json": "8fe97fee890bbb2578aec6965ade9abe62528ef344e702fabc4b4f7877b60e80",
+    "artifacts/official_agenticqwen_h200/round1/audit.json": "29b7cdc23594b01588cb2e407984d4a072b593321395cf53fee9f67d05680edc",
+    "artifacts/official_agenticqwen_h200/round1/dataset_manifest.json": "724521c2afca2b16cd3bb52225233f2d819a4304988880e3d361daf4d093b888",
+    "artifacts/official_agenticqwen_h200/round1/synthesis/manifest.json": "1b95bca517b9c2f20e29fd41fbad826b98f20b8845ef9b90a3185c4cb3c8ab9f",
+    "artifacts/official_agenticqwen_h200/round1/fresh_process_reload.json": "40ff7476d95dadce145a21fb4742743b89ed62b89eed241b99a71af534e2bde9",
+    "artifacts/official_agenticqwen_h200/runtime_patches.json": "5cfe7fa6b2d236e3d44b52f4258fbf2797978c2dcea29252d0e75899584f7556"
+  },
+  "report": {
+    "markdown": "TECHNICAL_REPORT.md",
+    "markdown_sha256": "4862b0f998a0fcae0a499a4be6b52996087daf8e2f16536fca58b9f401c3406a",
+    "html": "index.html",
+    "html_sha256": "4126ab52aba4ab8b0c62d21cd2961b7d763c0719adec8eadccef7ab0a7cf1c0f",
+    "renderer": "agentic_repro.blog_renderer",
+    "independent_render_review": "REVIEW_UNAVAILABLE"
+  }
+}
