@@ -2762,7 +2762,7 @@ class Solution:#栈
         for i in range(len(nums)):
             #保证从大到小 如果前面数小则需要依次弹出，直至满足要求
             while queue and nums[queue[-1]] <= nums[i]:
-                queue.pop()
+                queue.pop()##默认删除并返回最后一个元素
             queue.append(i)
             #
             #
@@ -2773,23 +2773,41 @@ class Solution:#栈
             if i-k+1 >=0:
                 res[i-k+1] = nums[queue[0]]
         return res
-##滑动窗口的位置                最大值
+##[1,3,-1,-3,5,3,6,7]
+##滑动窗口的位置                最大值     第一位始终保留最大的值
 #索引0 1   2   3  4  5  6  7
-# ---------------               -----
-# [1  3  -1] -3  5  3  6  7       3
-#  1 [3  -1  -3] 5  3  6  7       3
-#  1  3 [-1  -3  5] 3  6  7       5
-#  1  3  -1 [-3  5  3] 6  7       5
-#  1  3  -1  -3 [5  3  6] 7       6
-#  1  3  -1  -3  5 [3  6  7]      7
-    # [0]
-    # [1]
-    # [1, 2]
-    # [1, 2, 3]
-    # [4]
-    # [4, 5]
-    # [6]
-    # [7]
+# ---------------               -----   ---
+                                        # [0]
+                                        # [1]
+# [1  3  -1] -3  5  3  6  7       3     # [1, 2]
+#  1 [3  -1  -3] 5  3  6  7       3     # [1, 2, 3]
+#  1  3 [-1  -3  5] 3  6  7       5     # [4]
+#  1  3  -1 [-3  5  3] 6  7       5     # [4, 5]
+#  1  3  -1  -3 [5  3  6] 7       6     # [6]
+#  1  3  -1  -3  5 [3  6  7]      7     # [7]
+
+
+        ##新的答案
+        from collections import deque
+        from typing import List
+        class Solution:
+            def maxSlidingWindow(self, nums: List[int], k: int) -> List[int]:
+                que = deque()
+                result = []
+                for i, num in enumerate(nums):
+                    if que and que[0] <= i - k:
+                        que.popleft()
+
+                    while que and nums[que[-1]] <= num:
+                        que.pop()
+                    que.append(i)
+
+                    if i >= k - 1:
+                        result.append(nums[que[0]])
+                return result
+
+
+
 ## nums = [1,3,-1,-3,5,3,6,7]
 ## k = 3####[3, 3, 5, 5, 6, 7]
 ## print(Solution().maxSlidingWindow(nums,k))#[3, 3, 5, 5, 6, 7]
